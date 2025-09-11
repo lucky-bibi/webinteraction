@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style>
+		h1{color: blue;}
+		body{font-size: 40px}
+	</style>
+</head>
+<body>
+	<script>
+		function sum(num){
+			c = 0;
+			for(let i=0; i<=num; i++){
+				c = c + i;
+				document.body.innerHTML = c + "<br>";
+			}
+		}
+		a = prompt("몇까지 합을구할까요");
+		sum(a);
+	</script>
+
+</body>
+</html>
