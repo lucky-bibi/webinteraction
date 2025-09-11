@@ -1,26 +1,39 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title></title>
-	<style>
-		h1{color: blue;}
-		body{font-size: 40px}
-	</style>
+  <meta charset="utf-8">
+  <style>
+    h1 { color: #41af41; }
+    body { font-size: 24px; line-height: 1.5;}
+  </style>
 </head>
 <body>
-	<script>
-		function sum(num){
-			c = 0;
-			for(let i=0; i<=num; i++){
-				c = c + i;
-				document.body.innerHTML = c + "<br>";
-			}
-		}
-		a = prompt("몇까지 합을구할까요");
-		sum(a);
-	</script>
+  <script>
+    function calcBMR(sex, weight, height, age){
+      let bmr = 0;
+      if(sex === "남"){
+        bmr = 66.47 + (13.75 * weight) + (5 * height) - (6.76 * age);
+      } else if(sex === "여"){
+        bmr = 665.1 + (9.56 * weight) + (1.85 * height) - (4.68 * age);
+      } else {
+        document.body.innerHTML = "성별은 '남' 또는 '여'로 입력해주세요.";
+        return;
+      }
+      document.body.innerHTML = 
+      "<h1>당신의 기초대사량은 약 " + bmr.toFixed(0) + " kcal 입니다.</h1>" +
+      "<p>기초대사량이란 생명을 유지하는데 필요한 최소한의 에너지량을 말합니다.<br>" +
+      "체온 유지나 호흡, 심장박동 등 기초적인 생명활동을 위한 신진대사에 쓰이는 에너지량으로<br>" +
+      "보통 휴식상태 또는 움직이지 않고 가만히 있을 때 기초대사량만큼의 에너지를 소모합니다.<br><br>" +
+      "같은 체중이라도 근육질일수록 높고, 지방질일수록 낮습니다.<br>" +
+      "기초대사량 수치가 높다면 먹는 양, 운동량과 관계없이 살이 잘 찌지 않아요!</p>";
+    }
 
+    let sex = prompt("성별을 입력하세요 (남 / 여)");
+    let weight = Number(prompt("체중(kg)을 입력하세요"));
+    let height = Number(prompt("키(cm)를 입력하세요"));
+    let age = Number(prompt("나이(만)를 입력하세요"));
+
+    calcBMR(sex, weight, height, age);
+  </script>
 </body>
 </html>
